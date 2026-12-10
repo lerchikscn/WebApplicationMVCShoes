@@ -1,0 +1,66 @@
+﻿@model WebApplicationMVCShoes.Models.ProductCardVm
+
+@{
+    ViewData["Title"] = "Карточка товаров - " + Model.Product.Name;
+    var selectedStock = Model.Sizes.FirstOrDefault(s => s.Id == Model.SelectedStockId);
+    int? maxQty = selectedStock != null ? selectedStock.Quantity : 1;
+    int? currentQty = Model.SelectedQuantity ?? 1;
+    if (currentQty > maxQty) currentQty = maxQty;
+}
+
+<link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+
+<a href="@Url.Action("Index", "Product")" class="btn btn-secondary">← Назад к списку</a>
+
+<h1>@Model.Product.Name</h1>
+
+<div class="product-card">
+    <div class="product-image">
+        @if (string.IsNullOrEmpty(Model.Product.Image))
+        {
+            <img src="~/images/picture.png" alt="@Model.Product.Name" />
+        }
+        else
+        {
+            <img src="~/images/@Model.Product.Image" alt="@Model.Product.Name" />
+        }
+    </div>
+    <div class="product-description">
+        <p><b>Состав:</b> @Model.Product.Composition</p>
+        <p><b>Производитель:</b> @(Model.Product.Manufacturer?.Name ?? "Не указан")</p>
+        <p>@Model.Product.Description</p>
+    </div>
+</div>
+
+<form method="post" asp-action="AddToOrder">
+    <input type="hidden" name="productId" value="@Model.Product.Id" />
+
+    <div class="form-row">
+        <p><b>Цена: </b> @Model.Price?.ToString("N2") ₽</p>
+
+        <label for="size">Размер:</label>
+        <select id="size" name="stockItemId" class="filter-bar__select">
+            @foreach (var s in Model.Sizes)
+            {
+                <option value="@s.Id" selected="@(s.Id == Model.SelectedStockId ? "selected" : null)">
+                    @s.Size.Value — в наличии (@s.Quantity)
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-row">
+        <label for="qty">Количество пар:</label>
+        <span style="color: #70B2AF; font-weight: bold; margin-right: 10px;">(Доступно: @maxQty пар)</span>
+        <input id="qty" type="number" name="quantity" min="1" max="@maxQty" value="@currentQty" />
+    </div>
+
+    <button type="submit" class="filter-bar__apply" style="margin-top: 10px;">Добавить в заказ</button>
+</form>
+
+@if (TempData["Message"] != null)
+{
+    <div style="background-color: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-top: 20px;">
+        @TempData["Message"]
+    </div>
+}

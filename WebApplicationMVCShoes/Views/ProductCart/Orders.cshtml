@@ -1,0 +1,47 @@
+﻿@model IEnumerable<WebApplicationMVCShoes.Models.Order>
+
+@{
+    ViewData["Title"] = "Мои заказы";
+}
+
+<link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+
+<div class="main-content">
+    <h2 style="text-align: center;">Мои заказы</h2>
+
+    @if (!Model.Any())
+    {
+        <p style="text-align: center; font-size: 18px; margin-top: 20px;">У вас пока нет заказов.</p>
+    }
+    else
+    {
+        <table class="table" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+                <tr style="background-color: #D2F6E7;">
+                    <th style="padding: 10px; border: 1px solid #ddd;">Дата заказа</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Товар</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Количество</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    foreach (var item in order.OrderItems)
+                    {
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;">@order.OrderDate</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">@item.StockItem.Product.Name</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">@item.Quantity</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">@((item.Quantity * item.UnitPrice).ToString("N2")) ₽</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    }
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="@Url.Action("Index", "Product")" class="btn btn-secondary">← Вернуться в каталог</a>
+    </div>
+</div>

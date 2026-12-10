@@ -1,0 +1,32 @@
+﻿@* отображение в адресной строке "Вход/Регистрация"*@
+@{
+    ViewData["Title"] = "Вход/Регистрация";
+}
+<style>
+    form, h2, h3 {
+        text-align: center;
+    }
+</style>
+@* отображение сообщения*@
+<h3 style="color:#70B2AF">@ViewBag.Message</h3>
+<h2>Регистрация</h2>
+@* формы регистрации *@
+<form method='post'>
+    <p>
+        <label>Логин</label><br />
+        <input name='login' value="@ViewBag.User[0]" />
+    </p>
+    <p>
+        <label>Имя</label><br />
+        <input name='name' value="@ViewBag.User[1]" />
+    </p>
+    <p>
+        <label>Фамилия</label><br />
+        <input name='surname' value="@ViewBag.User[2]" />
+    </p>
+    <p>
+        <label>Отчество</label><br />
+        <input name='patronymic' value="@ViewBag.User[3]" />
+    </p>
+    <input type='submit' value='Регистрация' />
+</form>

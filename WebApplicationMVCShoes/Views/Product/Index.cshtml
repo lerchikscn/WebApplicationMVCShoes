@@ -1,0 +1,130 @@
+﻿@model IEnumerable<WebApplicationMVCShoes.Models.ProductCart>
+
+@{
+    ViewData["Title"] = "Каталог товаров";
+}
+
+<link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+
+<!-- Форма поиска и фильтрации -->
+<form method="get" action="@Url.Action("Index", "Product")" class="filter-bar" id="filterForm">
+
+    <!-- Поиск -->
+    <div class="filter-bar__item filter-bar__item--search">
+        <label class="filter-bar__label" for="search">Поиск</label>
+        <div class="filter-bar__search">
+            <input id="search" name="search" type="text" class="filter-bar__input"
+                   placeholder="Название или описание..." value="@ViewBag.Search" autocomplete="off" />
+            <button type="submit" class="filter-bar__search-btn" aria-label="Найти">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Категория -->
+    <div class="filter-bar__item">
+        <label class="filter-bar__label" for="category">Категория</label>
+        <select id="category" name="category" class="filter-bar__select" onchange="this.form.submit()">
+            <option value="">Все категории</option>
+            @foreach (var item in ViewBag.Category)
+            {
+                <option value="@item.Name" selected="@(item.Name == ViewBag.SelectedCategory)">@item.Name</option>
+            }
+        </select>
+    </div>
+
+    <!-- Подкатегория -->
+    <div class="filter-bar__item">
+        <label class="filter-bar__label" for="subcategory">Подкатегория</label>
+        <select id="subcategory" name="subcategory" class="filter-bar__select" onchange="this.form.submit()">
+            <option value="">Все подкатегории</option>
+            @foreach (var item in ViewBag.Subcategory)
+            {
+                <option value="@item.Name" selected="@(item.Name == ViewBag.SelectedSubcategory)">@item.Name</option>
+            }
+        </select>
+    </div>
+
+    <!-- Сортировка -->
+    <div class="filter-bar__item">
+        <label class="filter-bar__label" for="sort">Сортировка</label>
+        <select id="sort" name="sort" class="filter-bar__select" onchange="this.form.submit()">
+            @foreach (var item in ViewBag.Sort)
+            {
+                <option value="@item" selected="@(item == ViewBag.SelectedSort)">@item</option>
+            }
+        </select>
+    </div>
+</form>
+
+<h1>Обувь @ViewBag.SelectedCategory | @ViewBag.SelectedSubcategory</h1>
+
+<!-- Вывод сообщения об успешном заказе -->
+@if (TempData["Message"] != null)
+{
+    <div style="background-color: #d4edda; color: #155724; padding: 15px; border-radius: 5px; text-align: center; margin-bottom: 20px; font-weight: bold;">
+        @TempData["Message"]
+    </div>
+}
+
+<div class="product-list">
+    @foreach (var item in Model)
+    {
+        string cardStyle = item.TotalQuantity <= 3
+        ? "background-color: #FF8080; width: 100%; box-sizing: border-box;"
+        : "width: 100%; box-sizing: border-box;";
+
+        <div class="product-card" style="@cardStyle">
+
+            <!-- Картинка -->
+            <div class="product-image">
+                @if (string.IsNullOrEmpty(item.Image))
+                {
+                    <img src="~/images/picture.png" alt="@item.Name" />
+                }
+                else
+                {
+                    <img src="~/images/@item.Image" alt="@item.Name" />
+                }
+            </div>
+
+            <!-- Левая часть информации -->
+            <div class="product-details">
+                <div>@item.Category | @item.Subcategory</div>
+
+                <!-- ВЫВОД КОЛИЧЕСТВА -->
+                <div class="product-stock">
+                    На складе: @item.TotalQuantity шт. (@item.QuantityStatus)
+                </div>
+
+                <div>@item.Composition</div>
+            </div>
+
+            <!-- Центральный заголовок -->
+            <div class="product-header">
+                @item.Production | @item.Name
+            </div>
+
+            <!-- Цена -->
+            <div class="product-price">
+                @if (item.HasDiscount)
+                {
+                    <span class="new-price">@item.FinalPrice.Value.ToString("N2") ₽</span>
+                    <br />
+                    <span class="discount-badge">Скидка -25%</span>
+                }
+                else
+                {
+                    <span class="new-price">@item.FinalPrice.Value.ToString("N2") ₽</span>
+                }
+                <br />
+                <!-- Кнопка Перейти ведет на страницу оформления заказа (ProductCartController) -->
+                <a class="btn btn-primary" href="@Url.Action("Index", "ProductCart", new { id = item.Id })">Перейти</a>
+            </div>
+
+        </div>
+    }
+</div>

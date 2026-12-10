@@ -1,0 +1,208 @@
+﻿/* ============================== ПАНЕЛЬ ФИЛЬТРОВ ============================== */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.filter-bar__item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 200px;
+    flex: 1 1 200px;
+}
+
+.filter-bar__label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #8a8a8a;
+}
+
+.filter-bar__select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 10px 36px 10px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+    background: #f6f7f9;
+    background-size: 10px 7px;
+    border: 1px solid #e2e4e8;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .filter-bar__select:hover {
+        border-color: #b9c0cc;
+    }
+
+    .filter-bar__select:focus {
+        outline: none;
+        border-color: #2d6cdf;
+        box-shadow: 0 0 3px rgba(45, 108, 223, 0.15);
+    }
+
+.filter-bar__apply {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: #70B2AF;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.filter-bar__item--search {
+    flex: 2 1 300px;
+    min-width: 260px;
+}
+
+.filter-bar__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.filter-bar__input {
+    width: 100%;
+    padding: 10px 44px 10px 14px;
+    font-size: 14px;
+    color: #1a1a1a;
+    background: #f6f7f9;
+    border: 1px solid #e2e4e8;
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .filter-bar__input::placeholder {
+        color: #9aa0aa;
+    }
+
+    .filter-bar__input:hover {
+        border-color: #b9c0cc;
+    }
+
+    .filter-bar__input:focus {
+        outline: none;
+        border-color: #2d6cdf;
+        box-shadow: 0 0 3px rgba(45, 108, 223, 0.15);
+        background: #ffffff;
+    }
+
+.filter-bar__search-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: #6a6a6a;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+    .filter-bar__search-btn:hover {
+        background: rgba(45, 108, 223, 0.1);
+        color: #2d6cdf;
+    }
+
+h1 {
+    text-align: center;
+}
+
+/* Список карточек */
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 800px;
+    margin: 20px auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Карточка товара */
+.product-card {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    width: 100%; 
+    box-sizing: border-box; 
+}
+
+/* Блок изображения */
+.product-image {
+    flex: 0 0 120px;
+    height: 90px;
+    border: 3px solid #000;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 20px;
+    overflow: hidden;
+}
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+/* Блок информации */
+.product-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    color: #000;
+    margin-right: 20px;
+}
+
+    .product-details div {
+        margin-bottom: 4px;
+    }
+
+.product-stock {
+    font-weight: bold;
+}
+
+/* Блок Производство | Наименование */
+.product-header {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Блок Цена */
+.product-price {
+    flex: 0 0 auto;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: right;
+    padding-right: 20px;
+    min-width: 100px;
+}
+
+

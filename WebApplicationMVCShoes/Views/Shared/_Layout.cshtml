@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Торговая компания "Чудо-обувь"</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Product" asp-action="Index">Каталог товаров</a>
+                </li>
+
+                
+                <li class="nav-item">
+                    @if (Context.Session.GetString("UserFIO") != null)
+                    {
+                        <a class="nav-link" asp-controller="ProductCart" asp-action="Orders">Мои заказы</a>
+                    }
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" id="fontLarge" asp-controller="Home" asp-action="Index">
+                        Чудо <img src="~/images/icon.png" alt="icon" class="nav-icon" /> Обувь
+                    </a>
+                </li>
+                <li class="nav-item">
+                    @if (Context.Session.GetString("UserFIO") != null)
+                    {
+                        <span class="nav-link" style="color: white; cursor: default;">@Context.Session.GetString("UserFIO")</span>
+                    }
+                    else
+                    {
+                        <a class="nav-link" asp-controller="User" asp-action="Index">Вход/Регистрация</a>
+                    }
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <div class="main-content">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+</body>
+</html>
